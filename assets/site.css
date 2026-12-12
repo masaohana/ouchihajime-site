@@ -531,3 +531,12 @@ a.card:hover .ph img{transform:scale(1.05)}
   .ohl-card>a:not(:has(.ohl-ph)) .ohl-verb,.ohl-card>div:not(:has(.ohl-ph)) .ohl-verb{grid-row:2;font-size:14px}
   .ohl-card>a:not(:has(.ohl-ph)) .ohl-desc,.ohl-card>div:not(:has(.ohl-ph)) .ohl-desc{grid-row:3}
 }
+
+/* トップの最初の画面：気になる家のURLを貼る入口（2026-12-12） */
+.urlq{margin-top:22px;max-width:520px}
+.urlq label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.urlq-r{display:flex;gap:8px;align-items:stretch}
+.urlq-r input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--bk);border-radius:12px;background:var(--wh)}
+.urlq-r .btn{padding:10px 16px}
+.urlq-n{margin-top:8px;font-size:12px;color:var(--gy-dark)}
+@media (max-width:560px){.urlq-r{flex-direction:column}.urlq-r .btn{width:100%;padding:14px 18px}}

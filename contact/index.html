@@ -13,7 +13,7 @@
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=28ef0515">
+<link rel="stylesheet" href="/assets/site.css?v=cb145fe3">
 <!-- tracking:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PG66CF73LS"></script>
 <script>
@@ -74,6 +74,8 @@ document.addEventListener('click',function(e){
   var POST="https://docs.google.com/forms/d/e/1FAIpQLSdTMuckYdT_S783TSJiz5jZ-KqScJHBYgUBqQwtaZKYpy52jA/formResponse", ENT={"name": "entry.962870540", "mail": "entry.1318355957", "kind": "entry.1508941475", "msg": "entry.140108967"};
   var q=location.search, c=q.match(/[?&]case=(W\d{2,3})(?:&|$)/), h=q.match(/[?&]id=([A-Za-z0-9_-]{1,20})(?:&|$)/);
   var ref=c?('見た事例：'+c[1]):(h?('見た家：'+h[1]):'');
+  var um=q.match(/[?&]u=([^&#]+)/), pre=''; try{pre=um?decodeURIComponent(um[1]).trim():'';}catch(x){}
+  if(pre&&/^https?:\/\/\S{3,480}$/.test(pre)){var u1=document.getElementById('cf-url1'); if(u1){u1.value=pre;} if(location.hash!=='#form'){setTimeout(function(){var fw=document.getElementById('form'); if(fw&&fw.scrollIntoView)fw.scrollIntoView();},0);}}
   if(c) f.msg.value='事例「'+c[1]+'」を見て、相談したいです。';
   var err=document.getElementById('cf-err'), btn=document.getElementById('cf-send');
   function bad(m,el){err.textContent=m;err.hidden=false;if(el)el.focus();}
@@ -94,9 +96,10 @@ document.addEventListener('click',function(e){
     var kind=(f.querySelector('input[name=kind]:checked')||{}).value||'';
     if(!name) return bad('お名前を入れてください。',f.elements.name);
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return bad('メールアドレスを確かめてください。',f.elements.mail);
-    var done=function(){f.hidden=true;var d=document.getElementById('cf-done');d.hidden=false;d.focus();
+    var done=function(spam){f.hidden=true;var d=document.getElementById('cf-done');d.hidden=false;d.focus();
+      if(spam===true) return;
       try{if(window.gtag)gtag('event','generate_lead',{where:'contact_form',kind:kind});}catch(x){}try{if(window.fbq)fbq('track','Lead');}catch(x){}};
-    if(f.elements.website.value) return done();
+    if(f.elements.website.value) return done(true);
     var body=['【おうちはじめ】', msg, tel?('電話番号：'+tel):'', url, ref, '（おうちはじめ のお問い合わせから）'].filter(Boolean).join('\n');
     var p=new URLSearchParams(); p.append(ENT.name,name); p.append(ENT.mail,mail); if(kind)p.append(ENT.kind,kind); p.append(ENT.msg,body);
     btn.disabled=true; btn.textContent='送っています…';
@@ -136,6 +139,6 @@ document.addEventListener('click',function(e){
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="/assets/site.js?v=28ef0515"></script>
+<script src="/assets/site.js?v=cb145fe3"></script>
 </body>
 </html>
